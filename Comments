@@ -1,0 +1,32 @@
+ What is the purpose of your use case?
+ Entertainment 
+
+• How is your use case personalised to you?
+I like battle games and Jujustu Kaisen
+
+• What information does your use case need to collect from the user?
+User name
+User Stats via questions
+Battle options
+
+• What methods will you provide on the collected data?
+
+
+
+Ver 1
+Ask user their name
+Probability Stats - User rolls dice (Hp is always 100, Attack, Defense, Speed)
+Tells user their full stats + name
+Randomly gives user boss out of 3 options
+User hit 3 options
+Boss hits random option
+Loop
+Ends when one user hp is 0
+If user has higher hp = win
+if user has 0 hp = lose
+asks user to try again
+
+Attack = amount taken off hp
+Defense = small amount taken off hp + added hp
+Speed = Attack taken off hp = speed x 0.3
+
