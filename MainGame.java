@@ -31,6 +31,10 @@ public class MainGame {
 
         System.out.println("Are you happy with these stats, " + userSorcererName + "? (Yes/No)");
         String choice = scanner.nextLine().trim().toLowerCase();
+        if (choice != "yes" && choice != "no") {
+            System.out.println("Please enter a valid response (Yes/No).");
+            choice = scanner.nextLine().trim().toLowerCase();
+        }
 
         if (choice.equals("no")) {
             userAttack = (int) (Math.random() * 71) + 10;
