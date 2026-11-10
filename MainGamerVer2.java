@@ -36,7 +36,27 @@ public class MainGamerVer2 {
         } else {
             System.out.println("We will continue to use your initial stats!");
         }
-   
+
+        System.out.println("Please roll for your special grade!");
+        String[] SpecialGrades = {"Grade 4", "Grade 3", "Grade 2", "Grade 1"};
+        int GradeIndex = (int) (Math.random() * SpecialGrades.length);
+        String userSpecialGrade = SpecialGrades[GradeIndex];
+
+        switch (userSpecialGrade) {
+
+            case "Grade 4":
+                System.out.println("You have rolled a Grade 4! You will receive a power up of a wooden staff!");
+                break;
+            case "Grade 3":
+                System.out.println("You have rolled a Grade 3! You will receive a power up of Straw Doll Technique!");
+                break;
+            case "Grade 2":
+                System.out.println("You have rolled a Grade 2! You will receive a power up of a Divine Dogs!");
+                break;
+            case "Grade 1":
+                System.out.println("You have rolled a Grade 1! You will receive a power up of a Black Flash!");
+                break;
+        }
 
         String[] bossNames = {"Sukuna", "Mahito", "Jogo", "Junpei", "Toji", "Hanami"};
         int bossIndex = (int) (Math.random() * bossNames.length);
@@ -63,17 +83,17 @@ public class MainGamerVer2 {
                 bossSpeed = 55;
                 break;
 
-                case "Junpei":
+            case "Junpei":
                 bossAttack = 15;
                 bossDefense = 20;
                 bossSpeed = 30;
                 break;
-                case "Toji":
-                bossAttack = 65;    
+            case "Toji":
+                bossAttack = 65;
                 bossDefense = 75;
                 bossSpeed = 88;
                 break;
-                case "Hanami":      
+            case "Hanami":
                 bossAttack = 70;
                 bossDefense = 82;
                 bossSpeed = 71;
