@@ -36,6 +36,7 @@ public class MainGamerVer2 {
         } else {
             System.out.println("We will continue to use your initial stats!");
         }
+   
 
         String[] bossNames = {"Sukuna", "Mahito", "Jogo", "Junpei", "Toji", "Hanami"};
         int bossIndex = (int) (Math.random() * bossNames.length);
