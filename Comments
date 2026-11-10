@@ -43,7 +43,9 @@ Speed = Attack taken off hp = speed x 0.3
 Upgraded Ver 2
 
 Ask user their name 
-Rolls dice to find out their Grade 1-3
+Rolls dice to find out their Grade 1-4
+
+
 Probability Stats - User Answers questions (4/20) - Based on how fast they answer is their stats 
 
 Tells user their full stats + name

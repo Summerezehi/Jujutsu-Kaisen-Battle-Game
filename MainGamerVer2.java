@@ -79,7 +79,6 @@ public class MainGamerVer2 {
                 bossSpeed = 71;
                 break;
 
-
         }
 
         int bossHP = 100;
