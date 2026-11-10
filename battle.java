@@ -37,7 +37,7 @@ public class battle {
             System.out.println("We will continue to use your initial stats!");
         }
 
-        String[] bossNames = {"Sukuna", "Mahito", "Jogo"};
+        String[] bossNames = {"Sukuna", "Mahito", "Jogo", "Junpei"};
         int bossIndex = (int) (Math.random() * bossNames.length);
         String chosenBoss = bossNames[bossIndex];
 
@@ -52,15 +52,20 @@ public class battle {
                 bossSpeed = 82;
                 break;
             case "Mahito":
-                bossAttack = 65;
-                bossDefense = 66;
-                bossSpeed = 64;
+                bossAttack = 55;
+                bossDefense = 46;
+                bossSpeed = 60;
                 break;
             case "Jogo":
-                bossAttack = 44;
+                bossAttack = 46;
                 bossDefense = 53;
                 bossSpeed = 55;
                 break;
+
+                case "Junpei":
+                bossAttack = 15;
+                bossDefense = 20;
+                bossSpeed = 30;
         }
 
         int bossHP = 100;
