@@ -17,27 +17,7 @@ public class MainGamerVer2 {
             userSorcererName = scanner.nextLine();
         }
 
-        System.out.println("Now roll for your statistics!");
-
-        int userHP = 100;
-        int userAttack = (int) (Math.random() * 71) + 10;
-        int userDefense = (int) (Math.random() * 71) + 10;
-        int userSpeed = (int) (Math.random() * 71) + 10;
-        System.out.println("Your attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + ".");
-
-        System.out.println("Are you happy with these stat? (Yes/No)");
-        String choice = scanner.nextLine().trim().toLowerCase();
-
-        if (choice.equals("no")) {
-            userAttack = (int) (Math.random() * 71) + 10;
-            userDefense = (int) (Math.random() * 71) + 10;
-            userSpeed = (int) (Math.random() * 71) + 10;
-            System.out.println("Your FINAL stats are attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + ".");
-        } else {
-            System.out.println("We will continue to use your initial stats!");
-        }
-
-        System.out.println("Please roll for your special grade!");
+             System.out.println("Please roll for your special grade!");
         String[] SpecialGrades = {"Grade 4", "Grade 3", "Grade 2", "Grade 1"};
         int GradeIndex = (int) (Math.random() * SpecialGrades.length);
         String userSpecialGrade = SpecialGrades[GradeIndex];
@@ -57,6 +37,28 @@ public class MainGamerVer2 {
                 System.out.println("You have rolled a Grade 1! You will receive a power up of a Black Flash!");
                 break;
         }
+
+        System.out.println("Now roll for your statistics!");
+
+        int userHP = 100;
+        int userAttack = (int) (Math.random() * 71) + 10;
+        int userDefense = (int) (Math.random() * 71) + 10;
+        int userSpeed = (int) (Math.random() * 71) + 10;
+        System.out.println("Your attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + "." + "With your special grade of " + userSpecialGrade + ", you will have an advantage in battle!");
+
+        System.out.println("Are you happy with these stat? (Yes/No)");
+        String choice = scanner.nextLine().trim().toLowerCase();
+
+        if (choice.equals("no")) {
+            userAttack = (int) (Math.random() * 71) + 10;
+            userDefense = (int) (Math.random() * 71) + 10;
+            userSpeed = (int) (Math.random() * 71) + 10;
+            System.out.println("Your FINAL stats are attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + "." + "With your special grade of " + userSpecialGrade + ", you will have an advantage in battle!");
+        } else {
+            System.out.println("We will continue to use your initial stats!");
+        }
+
+   
 
         String[] bossNames = {"Sukuna", "Mahito", "Jogo", "Junpei", "Toji", "Hanami"};
         int bossIndex = (int) (Math.random() * bossNames.length);
