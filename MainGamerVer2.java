@@ -399,3 +399,111 @@ public class MainGamerVer2 {
             throw new AssertionError(testName + ": expected \"" + expected + "\" but got \"" + actual + "\"");
         }
     }
+
+      private static final class TriviaQuestion {
+        private final String prompt;
+        private final String optionA;
+        private final String optionB;
+        private final String optionC;
+        private final char correctAnswer;
+
+        private TriviaQuestion(String prompt, String optionA, String optionB, String optionC, char correctAnswer) {
+            this.prompt = prompt;
+            this.optionA = optionA;
+            this.optionB = optionB;
+            this.optionC = optionC;
+            this.correctAnswer = correctAnswer;
+        }
+    }
+
+    private static final class LineInput {
+        private final String value;
+        private final IOException error;
+        private final boolean endOfInput;
+        private final long receivedAt;
+
+        private LineInput(String value, IOException error, boolean endOfInput, long receivedAt) {
+            this.value = value;
+            this.error = error;
+            this.endOfInput = endOfInput;
+            this.receivedAt = receivedAt;
+        }
+    }
+
+    private static final class GameInput {
+        private final BufferedReader reader;
+        private final LinkedBlockingQueue<LineInput> lines = new LinkedBlockingQueue<LineInput>();
+
+        private GameInput(InputStream stream) {
+            reader = new BufferedReader(new InputStreamReader(stream));
+            Thread inputReader = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String line;
+                        while ((line = reader.readLine()) != null) {
+                            lines.put(new LineInput(line, null, false, System.nanoTime()));
+                        }
+                        lines.put(new LineInput(null, null, true, System.nanoTime()));
+                    } catch (IOException exception) {
+                        lines.offer(new LineInput(null, exception, false, System.nanoTime()));
+                    } catch (InterruptedException exception) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+            }, "game-console-input");
+            inputReader.setDaemon(true);
+            inputReader.start();
+        }
+
+        private String readLine() {
+            LineInput line = takeLine();
+            if (line.error != null) {
+                throw new IllegalStateException("Unable to read game input.", line.error);
+            }
+            if (line.endOfInput) {
+                throw new IllegalStateException("No more game input is available.");
+            }
+            return line.value;
+        }
+
+        private LineInput readLineFor(long timeout, TimeUnit unit, long notBefore) {
+            long timeoutNanos = unit.toNanos(timeout);
+            long deadline = System.nanoTime() + timeoutNanos;
+            try {
+                while (true) {
+                    long remainingNanos = deadline - System.nanoTime();
+                    if (remainingNanos <= 0) {
+                        return null;
+                    }
+                    LineInput line = lines.poll(remainingNanos, TimeUnit.NANOSECONDS);
+                    if (line == null) {
+                        return null;
+                    }
+                    if (line.error != null) {
+                        throw new IllegalStateException("Unable to read game input.", line.error);
+                    }
+                    if (line.endOfInput) {
+                        throw new IllegalStateException("No more game input is available.");
+                    }
+                    if (line.receivedAt >= notBefore) {
+                        return line;
+                    }
+                }
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("The game was interrupted while waiting for an answer.", exception);
+            }
+        }
+
+        private LineInput takeLine() {
+            try {
+                return lines.take();
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("The game was interrupted while waiting for input.", exception);
+            }
+        }
+
+    }
+}
