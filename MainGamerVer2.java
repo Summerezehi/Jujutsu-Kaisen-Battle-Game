@@ -1,21 +1,40 @@
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.Scanner;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 
 public class MainGamerVer2 {
 
-    public static void main(String[] args) {
+     public static void main(String[] args) {
+        // Testing: use --test to run helper-method checks without starting the game.
+        if (args.length == 1 && "--test".equals(args[0])) {
+            runTests();
+            return;
+        }
 
-        Scanner scanner = new Scanner(System.in);
+        GameInput input = new GameInput(System.in);
 
         System.out.println("Hello and welcome to Jujutsu Kaisen: The Game!");
 
         System.out.println("What is your sorcerer name?");
 
-        String userSorcererName = scanner.nextLine();
+        String userSorcererName = input.readLine();
         if (userSorcererName.trim().isEmpty()) {
             System.out.println("Please enter a valid first name.");
-            userSorcererName = scanner.nextLine();
+            userSorcererName = input.readLine();
         }
+
+        boolean playAgain;
+        do {
+            playAgain = playGame(input, userSorcererName);
+        } while (playAgain);
+        System.out.println("Thank you for playing Jujutsu Kaisen: The Game!");
+    }
+{
 
              System.out.println("Please roll for your special grade!");
         String[] SpecialGrades = {"Grade 4", "Grade 3", "Grade 2", "Grade 1"};
@@ -245,4 +264,4 @@ public class MainGamerVer2 {
 
         return chosenStat;
     }
-}
+
