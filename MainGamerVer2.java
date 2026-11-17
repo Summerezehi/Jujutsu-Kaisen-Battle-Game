@@ -281,3 +281,95 @@ public class MainGamerVer2 {
 
         return stats;
     }
+
+    private static void pauseForSeconds(int seconds) {
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("The game was interrupted while waiting to continue.", exception);
+        }
+    }
+
+    private static int getPlayerAttackChoice(GameInput input, boolean specialPowerAvailable, String specialPower) {
+        System.out.println("Select which attack you would like to use:");
+        System.out.println("Option 1: Attack with your weapon");
+        System.out.println("Option 2: Defend yourself");
+        System.out.println("Option 3: Speed attack");
+
+        if (specialPowerAvailable) {
+            System.out.println("Option 4: " + specialPower + " (one use)");
+        }
+
+        while (true) {
+            String move = input.readLine().trim();
+            try {
+                int choice = Integer.parseInt(move);
+                if (choice >= 1 && choice <= 3 || choice == 4 && specialPowerAvailable) {
+                    return choice;
+                }
+            } catch (NumberFormatException ignored) {
+                // Prompt again when the input is not a move number.
+            }
+            System.out.println("Please choose a valid option shown above.");
+        }
+    }
+
+    public static String getMoveName(int move) {
+        if (move == 1) {
+            return "Attack";
+        } else if (move == 2) {
+            return "Defense";
+        }
+        return "Speed";
+    }
+
+    private static String getMoveName(int move, String specialPower) {
+        return move == 4 ? specialPower : getMoveName(move);
+    }
+
+    private static String getSpecialPowerName(int grade) {
+        switch (grade) {
+            case 4:
+                return "Wooden Staff";
+            case 3:
+                return "Straw Doll Technique";
+            case 2:
+                return "Divine Dogs";
+            default:
+                return "Black Flash";
+        }
+    }
+
+    private static int getSpecialPowerDamage(int grade) {
+        return 25 + (4 - grade) * 5;
+    }
+
+    private static void waitForNextContent() {
+        int seconds = 5 + (int) (Math.random() * 3);
+        System.out.println("Take a moment to read. Continuing in " + seconds + " seconds...");
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("The game was interrupted while waiting to continue.", exception);
+        }
+    }
+
+    public static int calculateDamage(int attackStat, int defenseStat, int speedStat, int move, int currentHP) {
+        int chosenStat = 0;
+
+        if (move == 1) {
+            chosenStat = (int) (attackStat * 0.4);
+        } else if (move == 2) {
+            chosenStat = (int) (defenseStat * 0.3) + (int) (currentHP * 0.1);
+        } else {
+            chosenStat = (int) (speedStat * 0.3);
+        }
+
+        if (chosenStat < 1) {
+            chosenStat = 1;
+        }
+
+        return chosenStat;
+    }
