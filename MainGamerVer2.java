@@ -373,3 +373,29 @@ public class MainGamerVer2 {
 
         return chosenStat;
     }
+
+        // Testing: verify representative outputs from the game's helper methods.
+    private static void runTests() {
+        assertEquals("Attack move name", "Attack", getMoveName(1));
+        assertEquals("Defense move name", "Defense", getMoveName(2));
+        assertEquals("Speed move name", "Speed", getMoveName(3));
+        assertEquals("Attack damage", 40, calculateDamage(100, 50, 80, 1, 100));
+        assertEquals("Defense damage", 25, calculateDamage(100, 50, 80, 2, 100));
+        assertEquals("Speed damage", 24, calculateDamage(100, 50, 80, 3, 100));
+        assertEquals("Minimum damage", 1, calculateDamage(0, 0, 0, 1, 0));
+        assertEquals("Grade 4 special power", "Wooden Staff", getSpecialPowerName(4));
+        assertEquals("Grade 1 special power damage", 40, getSpecialPowerDamage(1));
+        System.out.println("All battle4 tests passed.");
+    }
+
+    private static void assertEquals(String testName, int expected, int actual) {
+        if (expected != actual) {
+            throw new AssertionError(testName + ": expected " + expected + " but got " + actual);
+        }
+    }
+
+    private static void assertEquals(String testName, String expected, String actual) {
+        if (!expected.equals(actual)) {
+            throw new AssertionError(testName + ": expected \"" + expected + "\" but got \"" + actual + "\"");
+        }
+    }
