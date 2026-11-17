@@ -7,7 +7,7 @@ import java.util.Scanner;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-public class MainGamerVer2 {
+public class MainGameVer2 {
 
     public static void main(String[] args) {
         // Testing: use --test to run helper-method checks without starting the game.
