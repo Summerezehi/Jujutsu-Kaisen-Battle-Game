@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 public class MainGamerVer2 {
 
-     public static void main(String[] args) {
+    public static void main(String[] args) {
         // Testing: use --test to run helper-method checks without starting the game.
         if (args.length == 1 && "--test".equals(args[0])) {
             runTests();
@@ -34,50 +34,27 @@ public class MainGamerVer2 {
         } while (playAgain);
         System.out.println("Thank you for playing Jujutsu Kaisen: The Game!");
     }
-{
 
-             System.out.println("Please roll for your special grade!");
-        String[] SpecialGrades = {"Grade 4", "Grade 3", "Grade 2", "Grade 1"};
-        int GradeIndex = (int) (Math.random() * SpecialGrades.length);
-        String userSpecialGrade = SpecialGrades[GradeIndex];
+    private static boolean playGame(GameInput input, String userSorcererName) {
+        System.out.println("Welcome back, " + userSorcererName + "!");
+        System.out.println("Please roll for your special grade!");
+        int userGrade = (int) (Math.random() * 4) + 1;
+        String userSpecialGrade = "Grade " + userGrade;
+        String specialPower = getSpecialPowerName(userGrade);
+        System.out.println("You have rolled a " + userSpecialGrade + "! You will receive a power up: " + specialPower + ".");
 
-        switch (userSpecialGrade) {
-
-            case "Grade 4":
-                System.out.println("You have rolled a Grade 4! You will receive a power up of a wooden staff!");
-                break;
-            case "Grade 3":
-                System.out.println("You have rolled a Grade 3! You will receive a power up of Straw Doll Technique!");
-                break;
-            case "Grade 2":
-                System.out.println("You have rolled a Grade 2! You will receive a power up of a Divine Dogs!");
-                break;
-            case "Grade 1":
-                System.out.println("You have rolled a Grade 1! You will receive a power up of a Black Flash!");
-                break;
-        }
-
-        System.out.println("Now roll for your statistics!");
+        waitForNextContent();
+        System.out.println("Answer three randomly selected Jujutsu Kaisen trivia questions to set your stats.");
 
         int userHP = 100;
-        int userAttack = (int) (Math.random() * 71) + 10;
-        int userDefense = (int) (Math.random() * 71) + 10;
-        int userSpeed = (int) (Math.random() * 71) + 10;
-        System.out.println("Your attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + "." + "With your special grade of " + userSpecialGrade + ", you will have an advantage in battle!");
+        int[] userStats = runTriviaQuiz(input);
+        int userAttack = userStats[0];
+        int userDefense = userStats[1];
+        int userSpeed = userStats[2];
+        System.out.println("Your stats are Attack: " + userAttack + ", Defense: " + userDefense + ", and Speed: " + userSpeed + ".");
+        System.out.println("With your special grade of " + userSpecialGrade + ", you will have an advantage in battle!");
 
-        System.out.println("Are you happy with these stat? (Yes/No)");
-        String choice = scanner.nextLine().trim().toLowerCase();
-
-        if (choice.equals("no")) {
-            userAttack = (int) (Math.random() * 71) + 10;
-            userDefense = (int) (Math.random() * 71) + 10;
-            userSpeed = (int) (Math.random() * 71) + 10;
-            System.out.println("Your FINAL stats are attack is " + userAttack + ", your defense is " + userDefense + ", and your speed is " + userSpeed + "." + "With your special grade of " + userSpecialGrade + ", you will have an advantage in battle!");
-        } else {
-            System.out.println("We will continue to use your initial stats!");
-        }
-
-   
+        waitForNextContent();
 
         String[] bossNames = {"Sukuna", "Mahito", "Jogo", "Junpei", "Toji", "Hanami"};
         int bossIndex = (int) (Math.random() * bossNames.length);
@@ -264,4 +241,3 @@ public class MainGamerVer2 {
 
         return chosenStat;
     }
-
