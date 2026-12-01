@@ -15,11 +15,17 @@ Should be given 25 for wrong answers
 Have randomised defence 10-20
 
 User 2 -
+
 Does the text scroll too fast to read or is waiting too long?
+No everything is fine 
 Is it easy to tell the difference between each prompt if not should there be lines between?
+Borders around health stats so its easy to understand where you stand
 Did you understand how to play the game?
+Yes
 Any bugs encountered?
+No
 On a scale of 1-5 how fun was the game, what is missing to make it a 5?
+4 - Pictures of teh characters to make it more interactive and visual
 Any other points?
 
 
