@@ -3,7 +3,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Scanner;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
@@ -202,20 +201,25 @@ public class MainGameVer2 {
     //Returns {attack, defense, speed} for a boss.
     static int[] getBossStats(String boss) {
         switch (boss) {
-            case "Sukuna":
+            case "Sukuna" -> {
                 return new int[]{75, 79, 82};
-            case "Mahito":
+            }
+            case "Mahito" -> {
                 return new int[]{55, 46, 60};
-            case "Jogo":
+            }
+            case "Jogo" -> {
                 return new int[]{46, 53, 55};
-            case "Junpei":
+            }
+            case "Junpei" -> {
                 return new int[]{15, 20, 30};
-            case "Toji":
+            }
+            case "Toji" -> {
                 return new int[]{65, 75, 88};
-            case "Hanami":
+            }
+            case "Hanami" -> {
                 return new int[]{70, 82, 71};
-            default:
-                throw new IllegalArgumentException("Unknown boss: " + boss);
+            }
+            default -> throw new IllegalArgumentException("Unknown boss: " + boss);
         }
     }
 
@@ -352,12 +356,16 @@ public class MainGameVer2 {
     public static int calculateDamage(int attackStat, int defenseStat, int speedStat, int move, int currentHP) {
         int chosenStat = 0;
 
-        if (move == 1) {
-            chosenStat = (int) (attackStat * 0.4);
-        } else if (move == 2) {
-            chosenStat = (int) (defenseStat * 0.3) + (int) (currentHP * 0.1);
-        } else {
-            chosenStat = (int) (speedStat * 0.3);
+        switch (move) {
+            case 1:
+                chosenStat = (int) (attackStat * 0.4);
+                break;
+            case 2:
+                chosenStat = (int) (defenseStat * 0.3) + (int) (currentHP * 0.1);
+                break;
+            default:
+                chosenStat = (int) (speedStat * 0.3);
+                break;
         }
 
         if (chosenStat < 1) {
