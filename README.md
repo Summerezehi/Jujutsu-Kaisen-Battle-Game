@@ -1,6 +1,7 @@
 # Jujutsu Kaisen Battle Game
 
 A console battle game where you create a sorcerer, answer Jujutsu Kaisen trivia to build your stats, and fight a randomly selected cursed enemy.
+The main game is located in the folder "main" - the earlier versions of the game are located in "version-1"
 
 ## Requirements
 
