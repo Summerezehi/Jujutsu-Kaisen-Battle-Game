@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile JUnit tests",
+            "type": "process",
+            "command": "javac",
+            "args": [
+                "--release", "17",
+                "-cp", "lib/junit-platform-console-standalone-6.1.3.jar",
+                "-d", "out/junit",
+                "main/MainGameVer2.java",
+                "main/BattleEngine.java",
+                "main/Fighter.java",
+                "test/MainGameVer2Test.java"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run JUnit tests",
+            "type": "process",
+            "command": "java",
+            "args": [
+                "-jar", "lib/junit-platform-console-standalone-6.1.3.jar",
+                "execute", "--class-path", "out/junit",
+                "--select-class", "MainGameVer2Test"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "Compile JUnit tests",
+            "problemMatcher": []
+        }
+    ]
+}
