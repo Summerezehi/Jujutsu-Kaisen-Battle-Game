@@ -5,11 +5,16 @@ import java.io.InputStreamReader;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-// The game itself: prompts, trivia and the order things happen in.
-// Fighter.java holds a fighter's HP and stats; BattleEngine.java holds the
-// fight rules and the human/computer move choosers.
+/**
+ * Runs the console game, from trivia and fighter setup through battle and replay.
+ * Fighter stores combat state and BattleEngine applies the battle rules.
+// Runs the console game, from trivia and fighter setup through battle and replay.
+// Fighter stores combat state and BattleEngine applies the battle rules.
+ */
 public class MainGameVer2 {
 
+    /** Gets the player's name once and reuses it for every round in the session. */
+    // Gets the player's name once and reuses it for every round in the session.
     public static void main(String[] args) {
         GameInput input = new GameInput(System.in);
 
@@ -36,6 +41,12 @@ public class MainGameVer2 {
         }
     }
 
+    /**
+     * Builds a fresh player and boss, plays the battle, and displays the result.
+     * Each replay rolls a new grade, set of questions, and boss.
+    // Builds a fresh player and boss, plays the battle, and displays the result.
+    // Each replay rolls a new grade, set of questions, and boss.
+     */
     private static void playRound(GameInput input, String name) {
         System.out.println("Welcome back, " + name + "!");
         System.out.println("Please roll for your special grade!");
@@ -65,7 +76,7 @@ public class MainGameVer2 {
         waitForNextContent();
         System.out.println("Let the battle begin!");
 
-        // The player and the boss use the same engine; only their controllers differ.
+        // The controllers decide how a move is chosen. The engine applies the same rules to both sides.
         BattleEngine engine = new BattleEngine(
                 player, new BattleEngine.HumanTurnController(input),
                 boss, new BattleEngine.ComputerTurnController());
@@ -82,9 +93,11 @@ public class MainGameVer2 {
         waitForNextContent();
 
         while (!engine.isOver()) {
+            // Remember whose turn this is before playTurn advances to the next fighter.
             boolean bossIsActing = !engine.isPlayerTurn();
             System.out.println(engine.playTurn());
             System.out.println(player.name + " HP: " + player.getHp() + " | " + boss.name + " HP: " + boss.getHp());
+            // Pause after the boss acts so the player can read the result before their next prompt.
             if (!engine.isOver() && bossIsActing) {
                 waitForNextContent();
             }
@@ -97,6 +110,8 @@ public class MainGameVer2 {
         }
     }
 
+    /** Returns the replay choice after accepting Yes/Y or No/N, ignoring case and surrounding spaces. */
+    // Returns the replay choice after accepting Yes/Y or No/N, ignoring case and surrounding spaces.
     static boolean askPlayAgain(GameInput input) {
         System.out.println("Would you like to play again? (Yes/No)");
         while (true) {
@@ -111,12 +126,19 @@ public class MainGameVer2 {
         }
     }
 
+    /**
+     * Uses three timed questions to calculate the player's Attack, Defense, and Speed.
+     * The returned array uses that order so playRound can pass each score to Fighter.
+    // Uses three timed questions to calculate the player's Attack, Defense, and Speed.
+    // The returned array uses that order so playRound can pass each score to Fighter.
+     */
     private static int[] runTriviaQuiz(GameInput input) {
         TriviaQuestion[] questions = buildQuestions();
         String[] statNames = { "Attack", "Defense", "Speed" };
         int[] stats = new int[3];
 
-        // shuffle
+        // Fisher–Yates swaps each question with a random question from the unshuffled part.
+        // Taking the first three entries after shuffling avoids repeating a question in the same round.
         for (int i = questions.length - 1; i > 0; i--) {
             int swapIndex = (int) (Math.random() * (i + 1));
             TriviaQuestion temp = questions[i];
@@ -137,6 +159,7 @@ public class MainGameVer2 {
                     "Enter A, B, or C. You have 15 seconds; the timer starts in 5 seconds (answers typed before then are ignored).");
             pause(5);
             System.out.println("Timer started: 15 seconds to answer.");
+            // Start measuring after the reading pause. readLineFor discards earlier queued lines.
             long timerStartedAt = System.nanoTime();
             LineInput answer = input.readLineFor(15, TimeUnit.SECONDS, timerStartedAt);
 
@@ -148,6 +171,7 @@ public class MainGameVer2 {
 
             String chosen = answer.value.trim().toUpperCase();
             if (chosen.length() == 1 && chosen.charAt(0) == question.correctAnswer) {
+                // Use the time the input reader received the line, so processing delays do not lower the score.
                 double seconds = Math.max(0, answer.receivedAt - timerStartedAt) / 1_000_000_000.0;
                 stats[i] = scoreTriviaAnswer(true, seconds);
                 System.out.println("Correct! Your " + statNames[i] + " stat is " + stats[i] + ".");
@@ -160,12 +184,16 @@ public class MainGameVer2 {
         return stats;
     }
  
+    /** Gives the player five to seven seconds to read between parts of the game. */
+    // Gives the player five to seven seconds to read between parts of the game.
     private static void waitForNextContent() {
         int seconds = 5 + (int) (Math.random() * 3);
         System.out.println("Take a moment to read. Continuing in " + seconds + " seconds...");
         pause(seconds);
     }
 
+    /** Waits for the requested number of seconds and preserves the thread's interrupt status if interrupted. */
+    // Waits for the requested number of seconds and preserves the thread's interrupt status if interrupted.
     private static void pause(int seconds) {
         try {
             Thread.sleep(seconds * 1000L);
@@ -179,7 +207,8 @@ public class MainGameVer2 {
 
     static final String[] BOSS_NAMES = { "Sukuna", "Mahito", "Jogo", "Junpei", "Toji", "Hanami" };
 
-    // Returns {attack, defense, speed} for a boss.
+    /** Looks up a boss's starting stats in Attack, Defense, Speed order. */
+    // Looks up a boss's starting stats in Attack, Defense, Speed order.
     static int[] getBossStats(String boss) {
         switch (boss) {
             case "Sukuna":
@@ -199,6 +228,8 @@ public class MainGameVer2 {
         }
     }
 
+    /** Looks up the special move awarded to a sorcerer of the given grade (1–4). */
+    // Looks up the special move awarded to a sorcerer of the given grade (1–4).
     static String getSpecialPowerName(int grade) {
         switch (grade) {
             case 4:
@@ -212,33 +243,47 @@ public class MainGameVer2 {
         }
     }
 
+    /** Starts at 25 damage for Grade 4 and adds 5 damage for each stronger grade. */
+    // Starts at 25 damage for Grade 4 and adds 5 damage for each stronger grade.
     static int getSpecialPowerDamage(int grade) {
         return 25 + (4 - grade) * 5;
     }
 
-    // Wrong answer or timeout = 20. Correct = 20..90 depending on time left out of
-    // 15s.
+    /**
+     * Awards a base score of 20 for every answer. A correct answer earns up to
+     * 70 extra points in proportion to the fraction of the 15-second window remaining.
+    // Awards a base score of 20 for every answer. A correct answer earns up to
+    // 70 extra points in proportion to the fraction of the 15-second window remaining.
+     */
     static int scoreTriviaAnswer(boolean correct, double elapsedSeconds) {
         if (!correct) {
             return 20;
         }
+        // Keep out-of-range elapsed times from pushing the score below 20 or above 90.
         double timeRemaining = Math.min(15.0, Math.max(0, 15.0 - elapsedSeconds));
         return 20 + (int) Math.round(70 * timeRemaining / 15.0);
     }
 
-    // Thin wrappers so the existing MainGameVer2Test keeps compiling.
+    /** Keeps the move-name lookup available to existing callers after moving the rules to BattleEngine. */
+    // Keeps the move-name lookup available to existing callers after moving the rules to BattleEngine.
     public static String getMoveName(int move) {
         return BattleEngine.getMoveName(move);
     }
 
+    /** Uses the fighter's own special-power name for move 4 and the shared name for other moves. */
+    // Uses the fighter's own special-power name for move 4 and the shared name for other moves.
     static String getMoveName(int move, String specialPower) {
         return move == BattleEngine.SPECIAL ? specialPower : getMoveName(move);
     }
 
+    /** Delegates damage calculation to BattleEngine so there is one implementation of the combat formula. */
+    // Delegates damage calculation to BattleEngine so there is one implementation of the combat formula.
     public static int calculateDamage(int attackStat, int defenseStat, int speedStat, int move, int currentHP) {
         return BattleEngine.calculateDamage(attackStat, defenseStat, speedStat, move, currentHP);
     }
 
+    /** Creates a fresh question bank so shuffling one round does not affect the next. */
+    // Creates a fresh question bank so shuffling one round does not affect the next.
     static TriviaQuestion[] buildQuestions() {
         return new TriviaQuestion[] {
                 new TriviaQuestion("Who is the main character of Jujutsu Kaisen?", "Gojo", "Yuji", "Megumi", 'B'),
@@ -284,6 +329,8 @@ public class MainGameVer2 {
         };
     }
 
+    /** Holds one question, its three possible answers, and the letter of the correct choice. */
+    // Holds one question, its three possible answers, and the letter of the correct choice.
     static final class TriviaQuestion {
 
         final String prompt;
@@ -292,6 +339,8 @@ public class MainGameVer2 {
         final String optionC;
         final char correctAnswer;
 
+        /** Stores the text and answer key together so they stay paired when the question is shuffled. */
+        // Stores the text and answer key together so they stay paired when the question is shuffled.
         TriviaQuestion(String prompt, String optionA, String optionB, String optionC, char correctAnswer) {
             this.prompt = prompt;
             this.optionA = optionA;
@@ -301,6 +350,8 @@ public class MainGameVer2 {
         }
     }
 
+    /** Carries a timestamped line, an I/O error, or an end-of-input signal from the reader thread. */
+    // Carries a timestamped line, an I/O error, or an end-of-input signal from the reader thread.
     static final class LineInput {
 
         final String value;
@@ -308,6 +359,8 @@ public class MainGameVer2 {
         final boolean endOfInput;
         final long receivedAt;
 
+        /** Keeps the line or signal together with its timestamp from System.nanoTime(). */
+        // Keeps the line or signal together with its timestamp from System.nanoTime().
         LineInput(String value, IOException error, boolean endOfInput, long receivedAt) {
             this.value = value;
             this.error = error;
@@ -316,19 +369,30 @@ public class MainGameVer2 {
         }
     }
 
-    // Thrown when stdin is closed so main can exit cleanly.
+    /** Signals that the input stream closed, allowing main to finish the session cleanly. */
+    // Signals that the input stream closed, allowing main to finish the session cleanly.
     static final class InputClosedException extends RuntimeException {
 
+        /** Supplies a message for callers that handle a closed input stream. */
+        // Supplies a message for callers that handle a closed input stream.
         InputClosedException() {
             super("No more game input is available.");
         }
     }
 
+    /**
+     * Reads lines on a background thread and passes them to the game through a queue.
+     * The quiz can wait on the queue with a time limit even while the reader is blocked on the console.
+    // Reads lines on a background thread and passes them to the game through a queue.
+    // The quiz can wait on the queue with a time limit even while the reader is blocked on the console.
+     */
     static final class GameInput {
 
         final BufferedReader reader;
         final LinkedBlockingQueue<LineInput> lines = new LinkedBlockingQueue<LineInput>();
 
+        /** Wraps the given stream and starts the reader shared by the quiz and regular prompts. */
+        // Wraps the given stream and starts the reader shared by the quiz and regular prompts.
         GameInput(InputStream stream) {
             reader = new BufferedReader(new InputStreamReader(stream));
             Thread inputReader = new Thread(new Runnable() {
@@ -339,6 +403,7 @@ public class MainGameVer2 {
                         while ((line = reader.readLine()) != null) {
                             lines.put(new LineInput(line, null, false, System.nanoTime()));
                         }
+                        // Signal EOF through the queue so a waiting prompt can distinguish it from a timeout.
                         lines.put(new LineInput(null, null, true, System.nanoTime()));
                     } catch (IOException exception) {
                         lines.offer(new LineInput(null, exception, false, System.nanoTime()));
@@ -347,10 +412,13 @@ public class MainGameVer2 {
                     }
                 }
             }, "game-console-input");
+            // A blocked console read should not keep the JVM alive after the game exits.
             inputReader.setDaemon(true);
             inputReader.start();
         }
 
+        /** Waits without a deadline for prompts such as the player's name, moves, and replay. */
+        // Waits without a deadline for prompts such as the player's name, moves, and replay.
         String readLine() {
             LineInput line = takeLine();
             if (line.error != null) {
@@ -362,11 +430,18 @@ public class MainGameVer2 {
             return line.value;
         }
 
+        /**
+         * Waits up to the given timeout for a line timestamped at or after notBefore.
+         * Returns null on timeout and reports closed input or I/O errors separately.
+        // Waits up to the given timeout for a line timestamped at or after notBefore.
+        // Returns null on timeout and reports closed input or I/O errors separately.
+         */
         LineInput readLineFor(long timeout, TimeUnit unit, long notBefore) {
             long timeoutNanos = unit.toNanos(timeout);
             long deadline = System.nanoTime() + timeoutNanos;
             try {
                 while (true) {
+                    // Reuse one deadline so discarding early lines never extends the answer window.
                     long remainingNanos = deadline - System.nanoTime();
                     if (remainingNanos <= 0) {
                         return null;
@@ -391,6 +466,8 @@ public class MainGameVer2 {
             }
         }
 
+        /** Takes the next queued item for an untimed prompt and preserves interruptions. */
+        // Takes the next queued item for an untimed prompt and preserves interruptions.
         LineInput takeLine() {
             try {
                 return lines.take();
