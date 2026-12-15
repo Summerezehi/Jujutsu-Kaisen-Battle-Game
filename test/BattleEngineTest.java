@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 // Fight rules: turn order, knockouts, healing and the one-use special power.
 class BattleEngineTest {
 
-    // Plays back a fixed list of moves, and fails loudly if asked for more than it was given.
+    // Plays back a fixed list of moves, and fails loudly if asked for more than it
+    // was given.
     static class ScriptedController extends BattleEngine.TurnController {
         private final int[] moves;
         private int asked = 0;
@@ -105,7 +106,7 @@ class BattleEngineTest {
         Fighter hero = hero(10, 10, 90);
         hero.giveSpecial("Finisher", 100);
         Fighter villain = villain(80, 80, 10);
-        ScriptedController villainMoves = new ScriptedController();   // must never be asked
+        ScriptedController villainMoves = new ScriptedController(); // must never be asked
         BattleEngine engine = new BattleEngine(
                 hero, new ScriptedController(BattleEngine.SPECIAL), villain, villainMoves);
 
@@ -123,7 +124,7 @@ class BattleEngineTest {
     void bossKnockoutEndsBattleBeforePlayerRetaliates() {
         Fighter hero = hero(10, 10, 10);
         Fighter villain = villain(300, 10, 90);
-        ScriptedController heroMoves = new ScriptedController();      // must never be asked
+        ScriptedController heroMoves = new ScriptedController(); // must never be asked
         BattleEngine engine = new BattleEngine(
                 hero, heroMoves, villain, new ScriptedController(BattleEngine.ATTACK));
 
@@ -159,9 +160,9 @@ class BattleEngineTest {
                 hero, new ScriptedController(BattleEngine.DEFENSE),
                 villain, new ScriptedController(BattleEngine.ATTACK));
 
-        engine.playTurn();                                  // boss hits for 4: player at 96
+        engine.playTurn(); // boss hits for 4: player at 96
         assertEquals(96, hero.getHp(), "Player at 96 HP");
-        String defend = engine.playTurn();                  // player defends: +10 would be 106
+        String defend = engine.playTurn(); // player defends: +10 would be 106
 
         assertEquals(100, hero.getHp(), "HP is capped at 100");
         assertTrue(defend.contains("restored 4 HP"), "Message reports the 4 HP actually restored: " + defend);
@@ -188,9 +189,9 @@ class BattleEngineTest {
                 hero, new ScriptedController(BattleEngine.ATTACK),
                 villain, new ScriptedController(BattleEngine.DEFENSE));
 
-        engine.playTurn();                                  // player hits for 20: boss at 80
+        engine.playTurn(); // player hits for 20: boss at 80
         assertEquals(80, villain.getHp(), "Boss at 80 HP");
-        String defend = engine.playTurn();                  // boss defends
+        String defend = engine.playTurn(); // boss defends
 
         assertEquals(80, villain.getHp(), "Boss HP unchanged by defending");
         assertFalse(defend.contains("restored"), "No healing message for the boss: " + defend);
@@ -207,9 +208,9 @@ class BattleEngineTest {
                 hero, new ScriptedController(BattleEngine.SPECIAL, BattleEngine.SPECIAL),
                 villain, new ScriptedController(BattleEngine.ATTACK, BattleEngine.ATTACK));
 
-        engine.playTurn();                                  // player's special: boss 100 -> 60
+        engine.playTurn(); // player's special: boss 100 -> 60
         assertEquals(60, villain.getHp(), "First special lands");
-        engine.playTurn();                                  // boss attacks
+        engine.playTurn(); // boss attacks
 
         IllegalStateException error = assertThrows(IllegalStateException.class, () -> engine.playTurn());
         assertTrue(error.getMessage().contains("illegal move"), "Error explains the problem: " + error.getMessage());
@@ -221,8 +222,7 @@ class BattleEngineTest {
     void humanMenuRejectsAndHidesASecondSpecial() {
         Fighter hero = hero(10, 10, 10);
         hero.giveSpecial("Black Flash", 40);
-        BattleEngine.HumanTurnController human =
-                new BattleEngine.HumanTurnController(inputOf("4\n4\n1\n"));
+        BattleEngine.HumanTurnController human = new BattleEngine.HumanTurnController(inputOf("4\n4\n1\n"));
 
         PrintStream original = System.out;
         ByteArrayOutputStream firstMenu = new ByteArrayOutputStream();
@@ -243,13 +243,13 @@ class BattleEngineTest {
         assertTrue(firstMenu.toString().contains("Option 4: Black Flash"), "Menu offers the special at first");
         assertEquals(1, secondChoice, "Second '4' was rejected and the next valid answer used");
         assertFalse(secondMenu.toString().contains("Option 4"), "Menu no longer offers the special");
-        assertTrue(secondMenu.toString().contains("Please choose a valid option"), "Player is told the choice is invalid");
+        assertTrue(secondMenu.toString().contains("Please choose a valid option"),
+                "Player is told the choice is invalid");
     }
 
     @Test
     void humanMenuKeepsAskingUntilTheAnswerIsValid() {
-        BattleEngine.HumanTurnController human =
-                new BattleEngine.HumanTurnController(inputOf("abc\n9\n0\n\n2\n"));
+        BattleEngine.HumanTurnController human = new BattleEngine.HumanTurnController(inputOf("abc\n9\n0\n\n2\n"));
         assertEquals(2, human.chooseMove(hero(10, 10, 10)), "Invalid answers are skipped");
     }
 

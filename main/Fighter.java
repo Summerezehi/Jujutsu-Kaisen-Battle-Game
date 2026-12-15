@@ -7,7 +7,7 @@ class Fighter {
     final int attack;
     final int defense;
     final int speed;
-    final boolean healsOnDefend;   // true for the player, false for bosses
+    final boolean healsOnDefend; // true for the player, false for bosses
 
     private int hp = MAX_HP;
 

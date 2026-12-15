@@ -16,7 +16,6 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 
-
 // Game data, scoring and input handling. (Converted from the old plain-Java checks.)
 class MainGameVer2Test {
 
@@ -52,7 +51,8 @@ class MainGameVer2Test {
 
     // ----- Trivia -----
 
-    // Rules: wrong answer or timeout = 20. Correct = 20 to 90, by how much of the 15 seconds is left.
+    // Rules: wrong answer or timeout = 20. Correct = 20 to 90, by how much of the
+    // 15 seconds is left.
     @Test
     void triviaScoring() {
         assertEquals(20, MainGameVer2.scoreTriviaAnswer(false, 1.0), "Wrong answer score");
@@ -97,12 +97,12 @@ class MainGameVer2Test {
     // Stats are {attack, defense, speed}.
     @Test
     void bossStats() {
-        assertArrayEquals(new int[]{75, 79, 82}, MainGameVer2.getBossStats("Sukuna"), "Sukuna stats");
-        assertArrayEquals(new int[]{55, 46, 60}, MainGameVer2.getBossStats("Mahito"), "Mahito stats");
-        assertArrayEquals(new int[]{46, 53, 55}, MainGameVer2.getBossStats("Jogo"), "Jogo stats");
-        assertArrayEquals(new int[]{15, 20, 30}, MainGameVer2.getBossStats("Junpei"), "Junpei stats");
-        assertArrayEquals(new int[]{65, 75, 88}, MainGameVer2.getBossStats("Toji"), "Toji stats");
-        assertArrayEquals(new int[]{70, 82, 71}, MainGameVer2.getBossStats("Hanami"), "Hanami stats");
+        assertArrayEquals(new int[] { 75, 79, 82 }, MainGameVer2.getBossStats("Sukuna"), "Sukuna stats");
+        assertArrayEquals(new int[] { 55, 46, 60 }, MainGameVer2.getBossStats("Mahito"), "Mahito stats");
+        assertArrayEquals(new int[] { 46, 53, 55 }, MainGameVer2.getBossStats("Jogo"), "Jogo stats");
+        assertArrayEquals(new int[] { 15, 20, 30 }, MainGameVer2.getBossStats("Junpei"), "Junpei stats");
+        assertArrayEquals(new int[] { 65, 75, 88 }, MainGameVer2.getBossStats("Toji"), "Toji stats");
+        assertArrayEquals(new int[] { 70, 82, 71 }, MainGameVer2.getBossStats("Hanami"), "Hanami stats");
     }
 
     @Test

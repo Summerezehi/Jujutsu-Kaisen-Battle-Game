@@ -16,7 +16,7 @@ class BattleEngine {
     private boolean playerTurn;
 
     BattleEngine(Fighter player, TurnController playerController,
-                 Fighter boss, TurnController bossController) {
+            Fighter boss, TurnController bossController) {
         this.player = player;
         this.playerController = playerController;
         this.boss = boss;
@@ -27,7 +27,7 @@ class BattleEngine {
         } else if (player.speed < boss.speed) {
             playerTurn = false;
         } else {
-            playerTurn = Math.random() < 0.5;   // tie: random
+            playerTurn = Math.random() < 0.5; // tie: random
         }
     }
 
@@ -69,7 +69,8 @@ class BattleEngine {
         }
 
         defender.takeDamage(damage);
-        String message = attacker.name + " used " + moveName + " and dealt " + damage + " damage to " + defender.name + ".";
+        String message = attacker.name + " used " + moveName + " and dealt " + damage + " damage to " + defender.name
+                + ".";
 
         if (move == DEFENSE && attacker.healsOnDefend) {
             int restored = attacker.heal(DEFEND_HEAL);
