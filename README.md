@@ -13,7 +13,7 @@ java -cp out/game MainGameVer2
 
 ## Usage and Examples
 
-Enter your name and answer three questions with A, B, or C. In battle, enter `2` to defend or `4` to use your special. Enter `Y` to replay.
+Enter your name and answer three questions with A, B, or C. In battle, enter `1, 2 or 3` to use basic fighting or `4` to use your special attack. Enter `Y` at the end to replay.
 
 ## Tests
 
